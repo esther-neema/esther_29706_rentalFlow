@@ -13,7 +13,7 @@
 | Collected | July 2020, from car rental listings in major US cities. The creator scraped the web and built the dataset himself. |
 | Licence | Creative Commons Attribution 4.0 (CC BY 4.0) |
 | Size | 5,851 records (one row per rental car), 15 columns |
-| Our copy | [data/raw/car_rental_cars.csv](raw/car_rental_cars.csv) (5,851 rows, 13 columns, with personal-risk columns removed, see section 3) |
+| Our copy | [data/raw/CarRentalData.csv](raw/CarRentalData.csv) (5,851 rows, 15 columns, exactly as downloaded except anonymisation, see section 3 and the [dataset card](dataset_card.md)) |
 
 **APA citation:**
 Kumar, K. (2020). *Cornell car rental dataset* (Version 2) [Data set]. Kaggle. https://www.kaggle.com/datasets/kushleshkumar/cornell-car-rental-dataset
@@ -39,32 +39,11 @@ Some real facts we can already see:
 |-------------|--------|----------|
 | A few hundred records or more | Yes | 5,851 records |
 | Licence allows educational use | Yes | CC BY 4.0 allows anyone to use, share, and change the data for any purpose, if we give credit to the creator. We give credit in section 1. |
-| No personal information that identifies real people | Yes, after cleaning | The data has no names, phone numbers, or emails. But it had three columns that could point to a real car owner: `owner.id` (the owner's ID on the rental website) and `location.latitude` / `location.longitude` (the exact place where the car is parked, which may be the owner's home). **We removed these three columns** in our copy. We added `car_no` (1 to 5,851) as a simple row number. |
+| No personal information that identifies real people | Yes, after cleaning | The data has no names, phone numbers, or emails. But it had three columns that could point to a real car owner: `owner.id` (the owner's ID on the rental website) and `location.latitude` / `location.longitude` (the exact place where the car is parked, which may be the owner's home). In our copy, `owner.id` is replaced by an anonymous code (`OWNER_0001`, ...) and the coordinates are rounded to 2 decimals (about 1 km). All other values are exactly as downloaded. |
 
-## 4. Columns in our copy
+## 4. Columns and data quality
 
-| Column | Meaning | Example |
-|--------|---------|---------|
-| car_no | Row number we added | 1 |
-| fuelType | Fuel type | ELECTRIC |
-| rating | Average customer rating (out of 5) | 5.0 |
-| renterTripsTaken | Number of times the car was rented | 13 |
-| reviewCount | Number of reviews | 12 |
-| location.city | City | Seattle |
-| location.country | Country | US |
-| location.state | US state | WA |
-| rate.daily | Price per day (US dollars) | 135 |
-| vehicle.make | Make | Tesla |
-| vehicle.model | Model | Model X |
-| vehicle.type | Type | suv |
-| vehicle.year | Year made | 2019 |
-
-**Data quality notes (to fix in the cleaning step):**
-
-- `rating` is missing for 501 cars (cars with no reviews yet).
-- `fuelType` is missing for 75 cars.
-- No duplicate rows.
-- Car years range from 1955 to 2020, so a few very old cars may be outliers.
+The 15 columns and the full data quality report (with counts) are in the [dataset card](dataset_card.md). The design that uses them is in [docs/design/](../docs/design/normalization.md).
 
 ## 5. How the data maps to our system
 

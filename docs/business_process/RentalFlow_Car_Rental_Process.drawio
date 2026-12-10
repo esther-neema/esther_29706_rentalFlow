@@ -1,0 +1,265 @@
+<mxfile host="app.diagrams.net" pages="1">
+  <diagram name="Page-1" id="CKdsoz7u0ZE2DnM7-HYw">
+    <mxGraphModel dx="1868" dy="1107" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="DpuwbUarc1aXj9leGf86-1" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=20;" value="RentalFlow for Car Rental business" vertex="1">
+          <mxGeometry height="1060" width="1500" x="20" y="20" as="geometry" />
+        </mxCell>
+      <mxCell id="Y95O7S47bRYlmUHDer7R-5" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;" value="Customer" vertex="1">
+          <mxGeometry height="140" width="1480" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-8" parent="Y95O7S47bRYlmUHDer7R-5" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_2;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="30" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-10" parent="Y95O7S47bRYlmUHDer7R-5" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Request a car&lt;div&gt;(type of car, date, pickup)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-9" edge="1" parent="Y95O7S47bRYlmUHDer7R-5" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Y95O7S47bRYlmUHDer7R-10" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="64.68" y="40" as="sourcePoint" />
+            <mxPoint x="120" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-12" edge="1" parent="Y95O7S47bRYlmUHDer7R-5" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="160" y="70" as="sourcePoint" />
+            <mxPoint x="160" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-44" parent="Y95O7S47bRYlmUHDer7R-5" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Pay deposit / Rental fee" vertex="1">
+          <mxGeometry height="60" width="120" x="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-64" parent="Y95O7S47bRYlmUHDer7R-5" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Use car and return it on the due date" vertex="1">
+          <mxGeometry height="60" width="120" x="790" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-65" edge="1" parent="Y95O7S47bRYlmUHDer7R-5" source="Y95O7S47bRYlmUHDer7R-64" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1.057;exitY=0.598;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.919" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="76" />
+              <mxPoint x="1000" y="100" />
+            </Array>
+            <mxPoint x="910" y="90" as="sourcePoint" />
+            <mxPoint x="1000" y="900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-6" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;" value="Booking Officer" vertex="1">
+          <mxGeometry height="140" width="1480" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-13" parent="Y95O7S47bRYlmUHDer7R-6" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Receive request and collect customer details" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-17" edge="1" parent="Y95O7S47bRYlmUHDer7R-6" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="140" />
+            </Array>
+            <mxPoint x="160" y="90" as="sourcePoint" />
+            <mxPoint x="160" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-34" parent="Y95O7S47bRYlmUHDer7R-6" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Suggest another car or date" vertex="1">
+          <mxGeometry height="30" width="120" x="350" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-36" edge="1" parent="Y95O7S47bRYlmUHDer7R-6" source="Y95O7S47bRYlmUHDer7R-34" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" target="Y95O7S47bRYlmUHDer7R-13" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.0097" as="geometry">
+            <mxPoint x="250" y="110" as="sourcePoint" />
+            <mxPoint x="300" y="60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-37" connectable="0" parent="Y95O7S47bRYlmUHDer7R-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Customer agrees" vertex="1">
+          <mxGeometry relative="1" x="-0.0667" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-45" edge="1" parent="Y95O7S47bRYlmUHDer7R-6" source="Y95O7S47bRYlmUHDer7R-44" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.833;exitY=1.167;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.6679" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="-20" />
+              <mxPoint x="550" y="60" />
+            </Array>
+            <mxPoint x="580" y="80" as="sourcePoint" />
+            <mxPoint x="550" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-62" parent="Y95O7S47bRYlmUHDer7R-6" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Check car, sign the contract and hand over keys to customer" vertex="1">
+          <mxGeometry height="60" width="130" x="770" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-63" edge="1" parent="Y95O7S47bRYlmUHDer7R-6" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;libavoidRouting=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="840" y="50" as="sourcePoint" />
+            <mxPoint x="840" y="-40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-71" parent="Y95O7S47bRYlmUHDer7R-6" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Add extra charges&lt;div&gt;(send car to maintenance if needed)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="1110" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-74" edge="1" parent="Y95O7S47bRYlmUHDer7R-6" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="Y95O7S47bRYlmUHDer7R-73" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1295" y="80" />
+              <mxPoint x="1295" y="225" />
+            </Array>
+            <mxPoint x="1230" y="80" as="sourcePoint" />
+            <mxPoint x="1280" y="30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-7" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;" value="Rental Manager" vertex="1">
+          <mxGeometry height="300" width="1480" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-18" parent="Y95O7S47bRYlmUHDer7R-7" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Check car availability" vertex="1">
+          <mxGeometry height="60" width="120" x="110" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-19" edge="1" parent="Y95O7S47bRYlmUHDer7R-7" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="230" y="80" as="sourcePoint" />
+            <mxPoint x="280" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-21" parent="Y95O7S47bRYlmUHDer7R-7" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Is car available?" vertex="1">
+          <mxGeometry height="80" width="80" x="280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-32" parent="Y95O7S47bRYlmUHDer7R-7" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="No" vertex="1">
+          <mxGeometry height="30" width="60" x="320" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-31" edge="1" parent="Y95O7S47bRYlmUHDer7R-7" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;libavoidRouting=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="360" y="80" as="sourcePoint" />
+            <mxPoint x="360" y="-40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-40" parent="Y95O7S47bRYlmUHDer7R-7" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Yes" vertex="1">
+          <mxGeometry height="30" width="60" x="300" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-41" parent="Y95O7S47bRYlmUHDer7R-7" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Save customer booking (mark car reserved)" vertex="1">
+          <mxGeometry height="60" width="120" x="260" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-43" edge="1" parent="Y95O7S47bRYlmUHDer7R-7" source="Y95O7S47bRYlmUHDer7R-41" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.6408" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="220" />
+              <mxPoint x="520" y="40" />
+              <mxPoint x="520" y="-120" />
+            </Array>
+            <mxPoint x="385" y="200" as="sourcePoint" />
+            <mxPoint x="520" y="-180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-60" parent="Y95O7S47bRYlmUHDer7R-7" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Record payment" vertex="1">
+          <mxGeometry height="60" width="120" x="790" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-61" edge="1" parent="Y95O7S47bRYlmUHDer7R-7" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;libavoidRouting=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="840" y="200" as="sourcePoint" />
+            <mxPoint x="840" y="-30" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-73" parent="Y95O7S47bRYlmUHDer7R-7" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Close rental and update car" vertex="1">
+          <mxGeometry height="60" width="120" x="1235" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-76" edge="1" parent="Y95O7S47bRYlmUHDer7R-7" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;libavoidRouting=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1355" y="210" as="sourcePoint" />
+            <mxPoint x="1400" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-77" parent="Y95O7S47bRYlmUHDer7R-7" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1400" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-15" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;" value="Accountant" vertex="1">
+          <mxGeometry height="280" width="1480" x="40" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-46" parent="Y95O7S47bRYlmUHDer7R-15" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Process payment&lt;div&gt;(MOMO / Bank)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="460" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-48" edge="1" parent="Y95O7S47bRYlmUHDer7R-15" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;libavoidRouting=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="580" y="120" as="sourcePoint" />
+            <mxPoint x="620" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-50" parent="Y95O7S47bRYlmUHDer7R-15" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Is payment successful?" vertex="1">
+          <mxGeometry height="80" width="80" x="620" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-55" parent="Y95O7S47bRYlmUHDer7R-15" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="No" vertex="1">
+          <mxGeometry height="30" width="60" x="700" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-59" edge="1" parent="Y95O7S47bRYlmUHDer7R-15" source="Y95O7S47bRYlmUHDer7R-50" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.7325" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="190" />
+              <mxPoint x="880" y="190" />
+            </Array>
+            <mxPoint x="620" y="230" as="sourcePoint" />
+            <mxPoint x="880" y="-40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-69" edge="1" parent="Y95O7S47bRYlmUHDer7R-15" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.0256" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="360" />
+              <mxPoint x="1200" y="30" />
+            </Array>
+            <mxPoint x="1120" y="360.0000000000002" as="sourcePoint" />
+            <mxPoint x="1200" y="-340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-39" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;" value="Car inspector" vertex="1">
+          <mxGeometry height="200" width="1480" x="40" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-66" parent="Y95O7S47bRYlmUHDer7R-39" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Inspect returned car" vertex="1">
+          <mxGeometry height="60" width="120" x="910" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-67" edge="1" parent="Y95O7S47bRYlmUHDer7R-39" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;libavoidRouting=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1030" y="80" as="sourcePoint" />
+            <mxPoint x="1080" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-68" parent="Y95O7S47bRYlmUHDer7R-39" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Damage or late return?" vertex="1">
+          <mxGeometry height="80" width="80" x="1080" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-70" parent="Y95O7S47bRYlmUHDer7R-39" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Yes" vertex="1">
+          <mxGeometry height="30" width="60" x="1150" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-75" parent="Y95O7S47bRYlmUHDer7R-39" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="No" vertex="1">
+          <mxGeometry height="30" width="60" x="1110" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-42" edge="1" parent="1" source="Y95O7S47bRYlmUHDer7R-21" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;libavoidRouting=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.6667" as="geometry">
+            <mxPoint x="390" y="540" as="sourcePoint" />
+            <mxPoint x="360" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-53" edge="1" parent="1" source="Y95O7S47bRYlmUHDer7R-50" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="Y95O7S47bRYlmUHDer7R-44" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.8566" as="geometry">
+            <Array as="points">
+              <mxPoint x="796" y="720" />
+              <mxPoint x="796" y="430" />
+              <mxPoint x="800" y="105" />
+            </Array>
+            <mxPoint x="680" y="735" as="sourcePoint" />
+            <mxPoint x="560" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-54" connectable="0" parent="Y95O7S47bRYlmUHDer7R-53" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;rotation=0;" value="Pay again" vertex="1">
+          <mxGeometry relative="1" x="0.7936" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y95O7S47bRYlmUHDer7R-72" edge="1" parent="1" source="Y95O7S47bRYlmUHDer7R-68" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.4391" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="1040" />
+              <mxPoint x="1320" y="1040" />
+              <mxPoint x="1320" y="610" />
+            </Array>
+            <mxPoint x="1160.0000000000002" y="1018" as="sourcePoint" />
+            <mxPoint x="1320" y="530.45" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fix-yes-pay" value="Yes" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" vertex="1" parent="Y95O7S47bRYlmUHDer7R-15"><mxGeometry x="660" y="158" width="40" height="26" as="geometry" /></mxCell><mxCell id="fix-end-refuse" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="Y95O7S47bRYlmUHDer7R-6"><mxGeometry x="395" y="18" width="30" height="30" as="geometry" /></mxCell><mxCell id="fix-refuse-txt" value="Customer refuses" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;align=left;" vertex="1" parent="Y95O7S47bRYlmUHDer7R-6"><mxGeometry x="430" y="18" width="80" height="30" as="geometry" /></mxCell><mxCell id="fix-refuse-edge" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="Y95O7S47bRYlmUHDer7R-34" target="fix-end-refuse"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="fix-db-cars" value="CARS" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="165" y="1110" width="90" height="60" as="geometry" /></mxCell><mxCell id="fix-db-book" value="BOOKINGS" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="315" y="1110" width="90" height="60" as="geometry" /></mxCell><mxCell id="fix-db-pay" value="PAYMENTS" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="845" y="1110" width="90" height="60" as="geometry" /></mxCell><mxCell id="fix-db-close" value="BOOKINGS&lt;br&gt;and CARS" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1322" y="1110" width="110" height="60" as="geometry" /></mxCell><mxCell id="fix-d1" value="read" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="fix-db-cars" target="Y95O7S47bRYlmUHDer7R-18"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="fix-d2" value="save" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Y95O7S47bRYlmUHDer7R-41" target="fix-db-book"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="fix-d3" value="save" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Y95O7S47bRYlmUHDer7R-60" target="fix-db-pay"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="fix-d4" value="update" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Y95O7S47bRYlmUHDer7R-73" target="fix-db-close"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="fix-note" value="Dashed arrows show where an activity reads, saves or updates data in the RentalFlow database (Oracle)." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;align=left;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="40" y="1185" width="600" height="30" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+  </mxfile>
