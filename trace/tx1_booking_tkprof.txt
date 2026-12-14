@@ -1,0 +1,515 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Thu Dec 10 20:00:18 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\ORACLEBASE\diag\rdbms\orcl\orcl\trace\orcl_ora_4000_rf_tx1_booking.trc
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: a43n4afp1yj16 Plan Hash: 3543350059
+
+INSERT INTO AUDIT_LOG (DB_USER, OS_USER, RULE_DATE, TABLE_NAME, OPERATION, 
+  RESULT, ROWS_CHANGED, MESSAGE) 
+VALUES
+ (SYS_CONTEXT('USERENV', 'SESSION_USER'), SYS_CONTEXT('USERENV', 'OS_USER'), 
+  AUDIT_PKG.RULE_DATE, :B5 , :B4 , :B3 , :B2 , SUBSTR(:B1 , 1, 200))
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.01          0          1         19           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.01          0          1         19           2
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 2
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=2 pr=0 pw=0 time=665 us starts=1)
+         1          1          1   SEQUENCE  SEQ_AUDIT_LOG (cr=1 pr=0 pw=0 time=431 us starts=1)
+
+********************************************************************************
+
+DECLARE
+  v_booking booking.booking_id%TYPE;
+BEGIN
+  rentalflow_pkg.book_with_deposit(1, 2, SYSDATE + 500, 'DAY', 2, 'MOMO', 'TRACE-REF-0001', v_booking);
+  DBMS_OUTPUT.PUT_LINE('Traced booking ' || v_booking);
+END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+********************************************************************************
+
+SQL ID: 5rhzqbx0wup04 Plan Hash: 1734241145
+
+INSERT INTO BOOKING (CUSTOMER_ID, CAR_ID, PICKUP_DATETIME, DUE_DATETIME, 
+  RENTAL_UNIT, TOTAL_AMOUNT, STATUS) 
+VALUES
+ (:B6 , :B5 , :B4 , :B3 , :B2 , :B1 , 'RESERVED') RETURNING BOOKING_ID INTO 
+  :O0 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1         20           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          1         20           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  BOOKING (cr=15 pr=0 pw=0 time=14011 us starts=1)
+         1          1          1   SEQUENCE  SEQ_BOOKING (cr=1 pr=0 pw=0 time=3364 us starts=1)
+
+********************************************************************************
+
+SQL ID: 6rsmz1wkf38xy Plan Hash: 1537947747
+
+SELECT COUNT(*) 
+FROM
+ BOOKING WHERE CAR_ID = :B3 AND STATUS IN ('RESERVED', 'ACTIVE') AND 
+  PICKUP_DATETIME < :B2 AND DUE_DATETIME > :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=34 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID BATCHED BOOKING (cr=2 pr=0 pw=0 time=27 us starts=1 cost=2 size=28 card=1)
+         0          0          0    INDEX RANGE SCAN IDX_BOOKING_CAR_DATES (cr=2 pr=0 pw=0 time=22 us starts=1 cost=1 size=0 card=1)(object id 75804)
+
+********************************************************************************
+
+SQL ID: 3p3pv0gr2gcc8 Plan Hash: 1235902670
+
+INSERT INTO PAYMENT (BOOKING_ID, AMOUNT, PAYMENT_TYPE, METHOD, 
+  TRANSACTION_REF, PAYMENT_STATUS) 
+VALUES
+ (:B6 , :B5 , UPPER(:B4 ), UPPER(:B3 ), :B2 , UPPER(:B1 )) RETURNING 
+  PAYMENT_ID INTO :O0 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1         14           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          1         14           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  PAYMENT (cr=12 pr=0 pw=0 time=7068 us starts=1)
+         1          1          1   SEQUENCE  SEQ_PAYMENT (cr=1 pr=0 pw=0 time=335 us starts=1)
+
+********************************************************************************
+
+SQL ID: 5x7nbugxw77yd Plan Hash: 762370148
+
+SELECT COUNT(*) 
+FROM
+ CUSTOMER WHERE CUSTOMER_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          2          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0          2          0           2
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=41 us starts=1)
+         1          1          1   INDEX UNIQUE SCAN PK_CUSTOMER (cr=1 pr=0 pw=0 time=20 us starts=1 cost=0 size=4 card=1)(object id 75776)
+
+********************************************************************************
+
+SQL ID: 02797y6sbbnsb Plan Hash: 3650883189
+
+SELECT NVL(SUM(AMOUNT), 0) 
+FROM
+ PAYMENT WHERE BOOKING_ID = :B1 AND PAYMENT_STATUS = 'SUCCESS'
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=48 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID BATCHED PAYMENT (cr=2 pr=0 pw=0 time=36 us starts=1 cost=2 size=34 card=2)
+         0          0          0    INDEX RANGE SCAN IDX_PAYMENT_BOOKING_ID (cr=2 pr=0 pw=0 time=31 us starts=1 cost=1 size=0 card=2)(object id 75800)
+
+********************************************************************************
+
+SQL ID: dzgs2m2vfpd5m Plan Hash: 3977905921
+
+SELECT DAILY_RATE 
+FROM
+ CAR WHERE CAR_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          3          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID CAR (cr=3 pr=0 pw=0 time=29 us starts=1 cost=2 size=8 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_CAR (cr=2 pr=0 pw=0 time=19 us starts=1 cost=1 size=0 card=1)(object id 75777)
+
+********************************************************************************
+
+SQL ID: 9bugmjcb18dry Plan Hash: 1025243734
+
+SELECT TOTAL_AMOUNT + EXTRA_CHARGES 
+FROM
+ BOOKING WHERE BOOKING_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          3          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID BOOKING (cr=3 pr=0 pw=0 time=39 us starts=1 cost=2 size=12 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_BOOKING (cr=2 pr=0 pw=0 time=26 us starts=1 cost=1 size=0 card=1)(object id 75778)
+
+********************************************************************************
+
+SQL ID: 7jkfaj0gznxnj Plan Hash: 1025243734
+
+SELECT STATUS 
+FROM
+ BOOKING WHERE BOOKING_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          3          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID BOOKING (cr=3 pr=0 pw=0 time=37 us starts=1 cost=2 size=12 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_BOOKING (cr=2 pr=0 pw=0 time=26 us starts=1 cost=1 size=0 card=1)(object id 75778)
+
+********************************************************************************
+
+SQL ID: a9v1q0hjmmtw4 Plan Hash: 3105715637
+
+SELECT HOLIDAY_NAME 
+FROM
+ HOLIDAYS WHERE HOLIDAY_DATE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          2          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.00       0.00          0          2          0           0
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  TABLE ACCESS BY INDEX ROWID HOLIDAYS (cr=1 pr=0 pw=0 time=17 us starts=1 cost=1 size=41 card=1)
+         0          0          0   INDEX UNIQUE SCAN PK_HOLIDAYS (cr=1 pr=0 pw=0 time=14 us starts=1 cost=1 size=0 card=1)(object id 75826)
+
+********************************************************************************
+
+SQL ID: as5hcxjkk8c3r Plan Hash: 3977905921
+
+SELECT STATUS 
+FROM
+ CAR WHERE CAR_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          3          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID CAR (cr=3 pr=0 pw=0 time=28 us starts=1 cost=2 size=14 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_CAR (cr=2 pr=0 pw=0 time=16 us starts=1 cost=1 size=0 card=1)(object id 75777)
+
+********************************************************************************
+
+SQL ID: 2bmzpgf3grz9k Plan Hash: 1902233838
+
+SELECT COUNT(*) 
+FROM
+ MAINTENANCE WHERE CAR_ID = :B3 AND START_DATE < :B2 AND (END_DATE IS NULL OR 
+  END_DATE > :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=25 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID BATCHED MAINTENANCE (cr=1 pr=0 pw=0 time=17 us starts=1 cost=2 size=20 card=1)
+         0          0          0    INDEX RANGE SCAN IDX_MAINTENANCE_CAR_ID (cr=1 pr=0 pw=0 time=13 us starts=1 cost=1 size=0 card=1)(object id 75801)
+
+********************************************************************************
+
+SQL ID: 9babjv8yq8ru3 Plan Hash: 0
+
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           2
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           2
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          3           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        5      0.00       0.00          0          0          3           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: 0ncpd061ggvfg Plan Hash: 0
+
+ALTER SESSION SET sql_trace = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109  
+********************************************************************************
+
+SQL ID: c7565twr8gph5 Plan Hash: 0
+
+SAVEPOINT SP_MAKE_BOOKING
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: aya643ws393x1 Plan Hash: 0
+
+SAVEPOINT SP_RECORD_PAYMENT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.00          0          0          0           0
+Execute      4      0.00       0.00          0          0          0           3
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.00       0.01          0          0          0           3
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       48      0.01       0.00          0          0          0           0
+Execute     62      0.05       0.06          0          7         64           8
+Fetch       49      0.01       0.00          0         95          0          45
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      159      0.07       0.07          0        102         64          53
+
+Misses in library cache during parse: 18
+Misses in library cache during execute: 19
+
+   18  user  SQL statements in session.
+    8  internal SQL statements in session.
+   26  SQL statements in session.
+********************************************************************************
+Trace file: C:\ORACLEBASE\diag\rdbms\orcl\orcl\trace\orcl_ora_4000_rf_tx1_booking.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+      18  user  SQL statements in trace file.
+       8  internal SQL statements in trace file.
+      26  SQL statements in trace file.
+      24  unique SQL statements in trace file.
+     430  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

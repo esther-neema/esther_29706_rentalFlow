@@ -1,0 +1,208 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Thu Dec 10 20:00:18 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\ORACLEBASE\diag\rdbms\orcl\orcl\trace\orcl_ora_4000_rf_tx2_report.trc
+Sort options: exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: bxgq454n9zt7k Plan Hash: 1135992836
+
+UPDATE BOOKING SET STATUS = 'ARCHIVED' 
+WHERE
+ BOOKING_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      6      1.49       1.51          0       2822      13535        2631
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      1.49       1.51          0       2822      13535        2631
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  BOOKING (cr=514 pr=0 pw=0 time=47626 us starts=500)
+       500        500        500   INDEX UNIQUE SCAN PK_BOOKING (cr=511 pr=0 pw=0 time=5360 us starts=500 cost=1 size=20 card=1)(object id 75778)
+
+********************************************************************************
+
+SQL ID: c42zqrygaztpw Plan Hash: 1642033118
+
+UPDATE booking SET status = 'CLOSED' 
+WHERE
+ status = 'ARCHIVED'
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.08       0.09          0         22      13393        2631
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.08       0.10          0         22      13393        2631
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  BOOKING (cr=22 pr=0 pw=0 time=98095 us starts=1)
+      2631       2631       2631   INDEX RANGE SCAN IDX_BOOKING_STATUS_PICKUP (cr=21 pr=0 pw=0 time=1396 us starts=1 cost=2 size=16 card=1)(object id 75803)
+
+********************************************************************************
+
+SQL ID: 1kak68afkzcjm Plan Hash: 2997104002
+
+SELECT BOOKING_ID 
+FROM
+ BOOKING WHERE STATUS = 'CLOSED' AND DUE_DATETIME < :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        6      0.00       0.00          0        196          0        2631
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.01       0.00          0        196          0        2631
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+      2631       2631       2631  TABLE ACCESS FULL BOOKING (cr=196 pr=0 pw=0 time=2441 us starts=1 cost=11 size=30540 card=1527)
+
+********************************************************************************
+
+SQL ID: 3y8j8p4mjv9ay Plan Hash: 1452621454
+
+SELECT month, revenue_rwf 
+FROM
+ vw_monthly_revenue ORDER BY month
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0         60          0           5
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0         60          0           5
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         5          5          5  SORT GROUP BY (cr=60 pr=0 pw=0 time=4915 us starts=1 cost=18 size=8421 card=401)
+      5837       5837       5837   TABLE ACCESS FULL PAYMENT (cr=60 pr=0 pw=0 time=1244 us starts=1 cost=17 size=122556 card=5836)
+
+********************************************************************************
+
+DECLARE
+  v_count PLS_INTEGER;
+BEGIN
+  rentalflow_pkg.archive_old_bookings(DATE '2026-03-01', v_count);
+  DBMS_OUTPUT.PUT_LINE('Archived ' || v_count);
+END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          1           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          1           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.00          0          0          0           0
+Execute      4      0.08       0.10          0         22      13394        2632
+Fetch        2      0.00       0.00          0         60          0           5
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       10      0.09       0.11          0         82      13394        2637
+
+Misses in library cache during parse: 3
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.00          0          0          0           0
+Execute     12      1.51       1.52          0       2834      13539        2635
+Fetch        7      0.00       0.00          0        198          0        2632
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       23      1.51       1.52          0       3032      13539        5267
+
+Misses in library cache during parse: 4
+Misses in library cache during execute: 4
+
+    6  user  SQL statements in session.
+    2  internal SQL statements in session.
+    8  SQL statements in session.
+********************************************************************************
+Trace file: C:\ORACLEBASE\diag\rdbms\orcl\orcl\trace\orcl_ora_4000_rf_tx2_report.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  fchela  
+       1  session in tracefile.
+       6  user  SQL statements in trace file.
+       2  internal SQL statements in trace file.
+       8  SQL statements in trace file.
+       8  unique SQL statements in trace file.
+   26536  lines in trace file.
+       3  elapsed seconds in trace file.
+
+
